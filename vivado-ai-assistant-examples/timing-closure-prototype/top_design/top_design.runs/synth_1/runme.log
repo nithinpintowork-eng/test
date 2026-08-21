@@ -1,0 +1,246 @@
+
+*** Running vivado
+    with args -log top_design.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source top_design.tcl
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Aug 21 15:17:18 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source top_design.tcl -notrace
+Command: synth_design -top top_design -part xcvu5p-flva2104-2-e
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvu5p'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu5p'
+INFO: [Common 17-1540] The version limit for your license is '2026.07' and has expired for new software. A version limit expiration means that, although you may be able to continue to use the current version of tools or IP with this license, you will not be eligible for new releases.
+INFO: [Device 21-403] Loading part xcvu5p-flva2104-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 228486
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 2996.305 ; gain = 317.656 ; free physical = 14917 ; free virtual = 24979
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'top_design' [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/src/top_design.sv:15]
+INFO: [Synth 8-6157] synthesizing module 'mmcm1_ip' [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/synth_1/.Xil/Vivado-228397-amd-VirtualBox/realtime/mmcm1_ip_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'mmcm1_ip' (0#1) [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/synth_1/.Xil/Vivado-228397-amd-VirtualBox/realtime/mmcm1_ip_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'mmcm2_ip' [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/synth_1/.Xil/Vivado-228397-amd-VirtualBox/realtime/mmcm2_ip_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'mmcm2_ip' (0#1) [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/synth_1/.Xil/Vivado-228397-amd-VirtualBox/realtime/mmcm2_ip_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'top_design' (0#1) [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/src/top_design.sv:15]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:46 ; elapsed = 00:00:48 . Memory (MB): peak = 3534.234 ; gain = 855.586 ; free physical = 14456 ; free virtual = 24523
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:52 ; elapsed = 00:00:55 . Memory (MB): peak = 3534.234 ; gain = 855.586 ; free physical = 14477 ; free virtual = 24545
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:52 ; elapsed = 00:00:55 . Memory (MB): peak = 3534.234 ; gain = 855.586 ; free physical = 14477 ; free virtual = 24545
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 3534.234 ; gain = 0.000 ; free physical = 14477 ; free virtual = 24545
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm2_ip/mmcm2_ip/mmcm2_ip_in_context.xdc] for cell 'mmcm2_inst'
+create_clock: Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3633.477 ; gain = 6.406 ; free physical = 14468 ; free virtual = 24536
+Finished Parsing XDC File [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm2_ip/mmcm2_ip/mmcm2_ip_in_context.xdc] for cell 'mmcm2_inst'
+Parsing XDC File [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm1_ip/mmcm1_ip/mmcm1_ip_in_context.xdc] for cell 'mmcm1_inst'
+Finished Parsing XDC File [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm1_ip/mmcm1_ip/mmcm1_ip_in_context.xdc] for cell 'mmcm1_inst'
+Parsing XDC File [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc]
+WARNING: [Constraints 18-619] A clock with name 'sys_clk' already exists, overwriting the previous clock with the same name. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:13]
+WARNING: [Constraints 18-619] A clock with name 'clk_b_ref' already exists, overwriting the previous clock with the same name. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:14]
+WARNING: [Vivado 12-508] No pins matched 'mmcm1_inst/inst/mmcme4_adv_inst/CLKOUT1'. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:20]
+WARNING: [Vivado 12-508] No pins matched 'mmcm1_inst/inst/mmcme4_adv_inst/CLKOUT2'. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:24]
+WARNING: [Vivado 12-180] No cells matched 'cdc_src'. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:35]
+WARNING: [Vivado 12-180] No cells matched 'cdc_dst'. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:40]
+WARNING: [Vivado 12-180] No cells matched 'get_cells -hierarchical -filter {NAME =~ "chain_*"}'. [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc:88]
+Finished Parsing XDC File [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc]
+WARNING: [Project 1-498] One or more constraints failed evaluation while reading constraint file [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc] and the design contains unresolved black boxes. These constraints will be read post-synthesis (as long as their source constraint file is marked as used_in_implementation) and should be applied correctly then. You should review the constraints listed in the file [.Xil/top_design_propImpl.xdc] and check the run log file to verify that these constraints were correctly applied.
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/top_design_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/top_design_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3633.477 ; gain = 0.000 ; free physical = 14468 ; free virtual = 24540
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:01:36 ; elapsed = 00:01:39 . Memory (MB): peak = 3645.398 ; gain = 966.750 ; free physical = 11180 ; free virtual = 21252
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xcvu5p-flva2104-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:01:36 ; elapsed = 00:01:39 . Memory (MB): peak = 3649.484 ; gain = 970.836 ; free physical = 11180 ; free virtual = 21252
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:01:37 ; elapsed = 00:01:39 . Memory (MB): peak = 3649.484 ; gain = 970.836 ; free physical = 11117 ; free virtual = 21188
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:02:19 ; elapsed = 00:02:22 . Memory (MB): peak = 3657.488 ; gain = 978.840 ; free physical = 8427 ; free virtual = 18503
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---XORs : 
+	   6 Input     64 Bit         XORs := 1     
+	   2 Input     64 Bit         XORs := 26    
+	   2 Input      1 Bit         XORs := 32768 
++---Registers : 
+	             8192 Bit    Registers := 4     
+	               64 Bit    Registers := 18    
+	                1 Bit    Registers := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 3474 (col length:120)
+BRAMs: 2048 (col length: RAMB18 240 RAMB36 120)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:03:24 ; elapsed = 00:03:30 . Memory (MB): peak = 3657.488 ; gain = 978.840 ; free physical = 8364 ; free virtual = 18501
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-565] redefining clock 'sys_clk'
+WARNING: [Synth 8-565] redefining clock 'clk_b_ref'
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:04:27 ; elapsed = 00:03:48 . Memory (MB): peak = 3903.930 ; gain = 1225.281 ; free physical = 6194 ; free virtual = 16332
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:04:35 ; elapsed = 00:03:56 . Memory (MB): peak = 3961.016 ; gain = 1282.367 ; free physical = 6002 ; free virtual = 16139
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:04:56 ; elapsed = 00:04:18 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5980 ; free virtual = 16118
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:05:06 ; elapsed = 00:04:28 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5992 ; free virtual = 16130
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:05:06 ; elapsed = 00:04:28 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5992 ; free virtual = 16130
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:05:09 ; elapsed = 00:04:31 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5985 ; free virtual = 16122
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:05:09 ; elapsed = 00:04:31 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5984 ; free virtual = 16122
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:05:12 ; elapsed = 00:04:34 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5986 ; free virtual = 16124
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:05:12 ; elapsed = 00:04:34 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5987 ; free virtual = 16124
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++------+--------------+----------+
+|      |BlackBox name |Instances |
++------+--------------+----------+
+|1     |mmcm2_ip      |         1|
+|2     |mmcm1_ip      |         1|
++------+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |mmcm1_ip |     1|
+|2     |mmcm2_ip |     1|
+|3     |LUT1     |     1|
+|4     |LUT2     | 34432|
+|5     |LUT4     |     2|
+|6     |LUT6     |    64|
+|7     |FDCE     | 33926|
+|8     |IBUF     |    66|
+|9     |OBUF     |    65|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:05:12 ; elapsed = 00:04:34 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 5987 ; free virtual = 16124
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:04:43 ; elapsed = 00:04:13 . Memory (MB): peak = 4033.039 ; gain = 1243.227 ; free physical = 14237 ; free virtual = 24375
+Synthesis Optimization Complete : Time (s): cpu = 00:05:13 ; elapsed = 00:04:41 . Memory (MB): peak = 4033.039 ; gain = 1354.391 ; free physical = 14237 ; free virtual = 24375
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 4033.039 ; gain = 0.000 ; free physical = 14236 ; free virtual = 24374
+INFO: [Netlist 29-17] Analyzing 66 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'top_design' is not ideal for floorplanning, since the cellview 'top_design' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00.05 ; elapsed = 00:00:00.05 . Memory (MB): peak = 4041.527 ; gain = 0.000 ; free physical = 14234 ; free virtual = 24371
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 66 instances were transformed.
+  IBUF => IBUF (IBUFCTRL, INBUF): 66 instances
+
+Synth Design complete | Checksum: 79ce4de8
+INFO: [Common 17-83] Releasing license: Synthesis
+23 Infos, 11 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:05:52 ; elapsed = 00:05:22 . Memory (MB): peak = 4041.562 ; gain = 2352.711 ; free physical = 14237 ; free virtual = 24375
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 9103.845; main = 3036.502; forked = 6540.032
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 18335.223; main = 4041.531; forked = 14677.730
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00 . Memory (MB): peak = 4065.539 ; gain = 0.000 ; free physical = 14237 ; free virtual = 24375
+INFO: [Common 17-1381] The checkpoint '/home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/synth_1/top_design.dcp' has been generated.
+write_checkpoint: Time (s): cpu = 00:00:06 ; elapsed = 00:00:05 . Memory (MB): peak = 4065.539 ; gain = 23.977 ; free physical = 14222 ; free virtual = 24362
+INFO: [Vivado 12-24828] Executing command : report_utilization -file top_design_utilization_synth.rpt -pb top_design_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Aug 21 15:22:59 2026...

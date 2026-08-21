@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Aug 21 15:23:13 2026
+# Process ID         : 229698
+# Current directory  : /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/impl_1
+# Command line       : vivado -log top_design.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source top_design.tcl -notrace
+# Log file           : /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/impl_1/top_design.vdi
+# Journal file       : /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.runs/impl_1/vivado.jou
+# Running On         : amd-VirtualBox
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Xeon(R) Gold 6148 CPU @ 2.40GHz
+# CPU Frequency      : 2394.374 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33652 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35799 MB
+# Available Virtual  : 28397 MB
+#-----------------------------------------------------------
+source top_design.tcl -notrace

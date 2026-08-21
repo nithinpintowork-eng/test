@@ -1,0 +1,82 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Aug 21 15:41:25 2026
+| Host         : amd-VirtualBox running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_methodology -file top_design_methodology_drc_routed.rpt -pb top_design_methodology_drc_routed.pb -rpx top_design_methodology_drc_routed.rpx
+| Design       : top_design
+| Device       : xcvu5p-flva2104-2-e
+| Speed File   : -2
+| Design State : Fully Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 7
++-----------+------------------+-----------------------------------------------------------+--------+
+| Rule      | Severity         | Description                                               | Checks |
++-----------+------------------+-----------------------------------------------------------+--------+
+| TIMING-6  | Critical Warning | No common primary clock between related clocks            | 1      |
+| TIMING-7  | Critical Warning | No common node between related clocks                     | 1      |
+| TIMING-51 | Critical Warning | No common phase between related clocks from parallel CMBs | 1      |
+| XDCC-1    | Warning          | Scoped Clock constraint overwritten with the same name    | 2      |
+| XDCC-7    | Warning          | Scoped Clock constraint overwritten on the same source    | 2      |
++-----------+------------------+-----------------------------------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+TIMING-6#1 Critical Warning
+No common primary clock between related clocks  
+The clocks clk_a_mmcm1_ip and clk_b_mmcm2_ip are related (timed together) but they have no common primary clock. The design could fail in hardware. To find a timing path between these clocks, run the following command: report_timing -from [get_clocks clk_a_mmcm1_ip] -to [get_clocks clk_b_mmcm2_ip]
+Related violations: <none>
+
+TIMING-7#1 Critical Warning
+No common node between related clocks  
+The clocks clk_a_mmcm1_ip and clk_b_mmcm2_ip are related (timed together) but they have no common node. The design could fail in hardware. To find a timing path between these clocks, run the following command: report_timing -from [get_clocks clk_a_mmcm1_ip] -to [get_clocks clk_b_mmcm2_ip]
+Related violations: <none>
+
+TIMING-51#1 Critical Warning
+No common phase between related clocks from parallel CMBs  
+The clocks clk_a_mmcm1_ip and clk_b_mmcm2_ip are timed together but have no phase relationship. The design could fail in hardware. The clocks originate from two parallel Clock Modifying Blocks and at least one of the MMCM or PLLs clock dividers is not set to 1. To be safely timed, all MMCMs or PLLs involved in parallel clocking must have the clock divider set to 1.
+Related violations: <none>
+
+XDCC-1#1 Warning
+Scoped Clock constraint overwritten with the same name  
+A new clock constraint create_clock overrides a previous scoped clock constraint with the same name. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 10.000 -name clk_b_ref [get_ports clk_b_ref] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc (Line: 14))
+Previous: create_clock -period 10.000 [get_ports clk_b_ref] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm2_ip/mmcm2_ip.xdc (Line: 53))
+Related violations: <none>
+
+XDCC-1#2 Warning
+Scoped Clock constraint overwritten with the same name  
+A new clock constraint create_clock overrides a previous scoped clock constraint with the same name. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 10.000 -name sys_clk [get_ports sys_clk] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc (Line: 13))
+Previous: create_clock -period 10.000 [get_ports sys_clk] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm1_ip/mmcm1_ip.xdc (Line: 53))
+Related violations: <none>
+
+XDCC-7#1 Warning
+Scoped Clock constraint overwritten on the same source  
+A new clock constraint create_clock overrides a previous scoped clock constraint defined on the same source. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 10.000 -name clk_b_ref [get_ports clk_b_ref] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc (Line: 14))
+Previous: create_clock -period 10.000 [get_ports clk_b_ref] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm2_ip/mmcm2_ip.xdc (Line: 53))
+Related violations: <none>
+
+XDCC-7#2 Warning
+Scoped Clock constraint overwritten on the same source  
+A new clock constraint create_clock overrides a previous scoped clock constraint defined on the same source. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 10.000 -name sys_clk [get_ports sys_clk] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/constraints/top_design.xdc (Line: 13))
+Previous: create_clock -period 10.000 [get_ports sys_clk] (Source: /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/top_design/top_design.gen/sources_1/ip/mmcm1_ip/mmcm1_ip.xdc (Line: 53))
+Related violations: <none>
+
+

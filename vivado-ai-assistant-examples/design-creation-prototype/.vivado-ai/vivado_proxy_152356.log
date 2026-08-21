@@ -1,0 +1,14 @@
+2026/08/21 12:42:07.175825 vivado-proxy: starting PID=152356 host=amd-VirtualBox go=go1.25.11 GOARCH=amd64 GOOS=linux
+2026/08/21 12:42:07.176332 vivado-proxy: listening on 127.0.0.1:46659
+2026/08/21 12:42:07.179275 vivado-proxy: spawning: [/opt/amd/2025.2/Vivado/bin/vivado -mode tcl -log .vivado-ai/vivado_96327166_882db930.log -journal .vivado-ai/vivado_96327166_882db930.jou -notrace -source .vivado-ai/init_96327166_882db930.tcl]
+2026/08/21 12:42:07.183885 vivado-proxy: child PID 152364
+2026/08/21 12:42:07.185098 vivado-proxy: output stream client connected from 127.0.0.1:60168
+2026/08/21 12:42:07.185300 vivado-proxy: output stream resuming from stdout=0 stderr=0
+2026/08/21 12:42:20.724692 vivado-proxy: HELLO handshake complete, protocol v2
+2026/08/21 12:42:20.724853 vivado-proxy: config webserver_url = http://localhost:8088
+2026/08/21 12:42:20.724953 vivado-proxy: config log_file_path = /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype/.vivado-ai/vivado_96327166_882db930.log
+2026/08/21 12:42:20.730292 vivado-proxy: exec [sz3jgclme2nx] req=vivado-20260821-124136-cmd-1 start_gui
+2026/08/21 12:42:20.730475 vivado-proxy: start_gui detected — releasing executeMu (stdin will block permanently)
+2026/08/21 12:42:39.737020 vivado-proxy: config webserver_url = http://localhost:8088
+2026/08/21 12:42:39.737186 vivado-proxy: config log_file_path = /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype/.vivado-ai/vivado_96327166_882db930.log
+2026/08/21 12:47:18.394977 vivado-proxy: child exited normally

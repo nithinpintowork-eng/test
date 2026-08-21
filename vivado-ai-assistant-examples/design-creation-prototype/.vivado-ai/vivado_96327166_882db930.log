@@ -1,0 +1,38 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Aug 21 12:42:10 2026
+# Process ID         : 152415
+# Current directory  : /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype
+# Command line       : vivado -mode tcl -log .vivado-ai/vivado_96327166_882db930.log -journal .vivado-ai/vivado_96327166_882db930.jou -notrace -source .vivado-ai/init_96327166_882db930.tcl
+# Log file           : /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype/.vivado-ai/vivado_96327166_882db930.log
+# Journal file       : /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype/.vivado-ai/vivado_96327166_882db930.jou
+# Running On         : amd-VirtualBox
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Xeon(R) Gold 6148 CPU @ 2.40GHz
+# CPU Frequency      : 2394.374 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33652 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35799 MB
+# Available Virtual  : 31801 MB
+#-----------------------------------------------------------
+source .vivado-ai/init_96327166_882db930.tcl -notrace
+INFO: [Common 17-1674] Started webserver at http://localhost:8088
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:sz3jgclme2nx===}
+INFO: [MCP 00-100] ===MCP_CMD_START:sz3jgclme2nx===
+start_gui
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vrk160:part0:1.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vrk160/1.0/board.xml as part xcvr1602-vsva2488-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vrk160:part0:1.1 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vrk160/1.1/board.xml as part xcvr1602-vsva2488-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208ld/production/2.0/board.xml as part xczu58dr-fsvg1517-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+send_msg_id {MCP 00-101} INFO {===MCP_CMD_END:sz3jgclme2nx:0===}
+INFO: [MCP 00-101] ===MCP_CMD_END:sz3jgclme2nx:0===
+exit
+INFO: [Common 17-206] Exiting Vivado at Fri Aug 21 12:47:17 2026...

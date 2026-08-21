@@ -1,0 +1,298 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Aug 21 15:44:51 2026
+# Process ID         : 243145
+# Current directory  : /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype
+# Command line       : vivado -mode tcl -log .vivado-ai/vivado_07288223_9da1d90c.log -journal .vivado-ai/vivado_07288223_9da1d90c.jou -notrace -source .vivado-ai/init_07288223_9da1d90c.tcl
+# Log file           : /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/.vivado-ai/vivado_07288223_9da1d90c.log
+# Journal file       : /home/amd/training/vivado-ai-assistant-examples/timing-closure-prototype/.vivado-ai/vivado_07288223_9da1d90c.jou
+# Running On         : amd-VirtualBox
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Xeon(R) Gold 6148 CPU @ 2.40GHz
+# CPU Frequency      : 2394.374 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33652 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35799 MB
+# Available Virtual  : 28266 MB
+#-----------------------------------------------------------
+source .vivado-ai/init_07288223_9da1d90c.tcl -notrace
+INFO: [Common 17-1674] Started webserver at http://localhost:44299
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:r709bqeriev9===}
+INFO: [MCP 00-100] ===MCP_CMD_START:r709bqeriev9===
+puts "VSCSTART" ; set exitCode [catch {open_checkpoint ./top_design/top_design.runs/impl_1/top_design_routed.dcp; report_timing_summary -max_paths 1000 -report_unconstrained -name timing_summary; set baseline_wns [get_property SLACK [get_timing_paths -max_paths 1]]; set paths_neg [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set baseline_fail [llength $paths_neg]; set baseline_tns 0.0; foreach p $paths_neg { set baseline_tns [expr {$baseline_tns + [get_property SLACK $p]}] }; puts "BASELINE_WNS=$baseline_wns"; puts "BASELINE_TNS=$baseline_tns"; puts "BASELINE_FAIL=$baseline_fail"; set dt_seq [llength [get_cells -hier -quiet -filter {DONT_TOUCH == TRUE && IS_SEQUENTIAL == TRUE}]]; set dt_combo [llength [get_cells -hier -quiet -filter {DONT_TOUCH == TRUE && IS_SEQUENTIAL == FALSE}]]; set dt_nets [llength [get_nets -hier -quiet -filter {DONT_TOUCH == TRUE}]]; puts "DONT_TOUCH_census=$dt_seq sequential,$dt_combo combinational,$dt_nets nets"; report_clock_interaction -delay_type max -significant_digits 3 -name clock_interaction} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+Command: open_checkpoint ./top_design/top_design.runs/impl_1/top_design_routed.dcp
+
+Starting open_checkpoint Task
+
+Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.09 . Memory (MB): peak = 1549.000 ; gain = 0.000 ; free physical = 16242 ; free virtual = 26534
+INFO: [Device 21-403] Loading part xcvu5p-flva2104-2-e
+Netlist sorting complete. Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:00.27 . Memory (MB): peak = 2678.676 ; gain = 0.000 ; free physical = 15116 ; free virtual = 25405
+INFO: [Netlist 29-17] Analyzing 70 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+WARNING: [Netlist 29-101] Netlist 'top_design' is not ideal for floorplanning, since the cellview 'top_design' contains a large number of primitives.  Please consider enabling hierarchy in synthesis if you want to do floorplanning.
+INFO: [Project 1-479] Netlist was created with Vivado 2025.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Read ShapeDB Complete: Time (s): cpu = 00:00:00.24 ; elapsed = 00:00:00.26 . Memory (MB): peak = 2693.352 ; gain = 14.676 ; free physical = 15148 ; free virtual = 25437
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+INFO: [Designutils 20-5722] Start Reading Physical Databases.
+Reading placement.
+Read Netlist Cache: Time (s): cpu = 00:00:00.18 ; elapsed = 00:00:00.19 . Memory (MB): peak = 3114.840 ; gain = 0.000 ; free physical = 14863 ; free virtual = 25152
+Reading placer database...
+Read Device Cache: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 3120.840 ; gain = 6.000 ; free physical = 14855 ; free virtual = 25144
+Read PlaceDB: Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 3153.293 ; gain = 30.070 ; free physical = 14802 ; free virtual = 25091
+Read PulsedLatchDB: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3153.293 ; gain = 0.000 ; free physical = 14802 ; free virtual = 25091
+Reading routing.
+Read RouteStorage: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3449.559 ; gain = 296.266 ; free physical = 14527 ; free virtual = 24815
+Read Physdb Files: Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 3449.559 ; gain = 334.719 ; free physical = 14527 ; free virtual = 24815
+Restored from archive | CPU: 12.570000 secs | Memory: 299.226448 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:12 ; elapsed = 00:00:12 . Memory (MB): peak = 3449.559 ; gain = 334.719 ; free physical = 14535 ; free virtual = 24824
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3449.559 ; gain = 0.000 ; free physical = 14536 ; free virtual = 24824
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 69 instances were transformed.
+  BUFG => BUFGCE (inverted pins: I): 1 instance 
+  IBUF => IBUF (IBUFCTRL, INBUF): 68 instances
+
+INFO: [Project 1-604] Checkpoint was created with Vivado v2025.2 (64-bit) build 6299465
+WARNING: [Vivado 12-23575] Critical violations of the methodology design rules detected. Critical violations may contribute to timing failures or cause functional issues in hardware. Run report_methodology for more information.
+open_checkpoint: Time (s): cpu = 00:01:09 ; elapsed = 00:00:56 . Memory (MB): peak = 3449.594 ; gain = 1900.594 ; free physical = 14535 ; free virtual = 24824
+WARNING: [Common 17-708] report_timing_summary: The '-name' option will be ignored because it is only relevant in GUI mode.
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -2, Temperature grade: E, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 8 CPUs
+report_timing_summary: Time (s): cpu = 00:00:50 ; elapsed = 00:00:28 . Memory (MB): peak = 3700.207 ; gain = 250.613 ; free physical = 14292 ; free virtual = 24580
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+BASELINE_WNS=-0.753
+BASELINE_TNS=-140.71599999999913
+BASELINE_FAIL=1000
+DONT_TOUCH_census=33926 sequential,0 combinational,33926 nets
+WARNING: [Common 17-708] report_clock_interaction: The '-name' option will be ignored because it is only relevant in GUI mode.
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:r709bqeriev9:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:r709bqeriev9:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:igcmga074hx8===}
+INFO: [MCP 00-100] ===MCP_CMD_START:igcmga074hx8===
+puts "VSCSTART" ; set exitCode [catch {set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; array set counts {CDC 0 SLR_Crossing 0 High_Fanout 0 Long_Logic 0 Unclassified 0}; array set worst {CDC 0 SLR_Crossing 0 High_Fanout 0 Long_Logic 0 Unclassified 0}; array set rep {CDC "" SLR_Crossing "" High_Fanout "" Long_Logic "" Unclassified ""}; foreach p $paths { set slack [get_property SLACK $p]; set levels [get_property LOGIC_LEVELS $p]; set src_clock [get_property STARTPOINT_CLOCK $p]; set dst_clock [get_property ENDPOINT_CLOCK $p]; set startpoint [get_property STARTPOINT_PIN $p]; set endpoint [get_property ENDPOINT_PIN $p]; set nets [get_nets -of_objects $p]; set max_fo 0; foreach n $nets { set fo [get_property FLAT_PIN_COUNT $n]; if {$fo > $max_fo} { set max_fo $fo } }; set src_cell [get_cells -of_objects [get_pins $startpoint]]; set dst_cell [get_cells -of_objects [get_pins $endpoint]]; set src_slr [lindex [get_slrs -of_objects $src_cell] 0]; set dst_slr [lindex [get_slrs -of_objects $dst_cell] 0]; set data_delay [get_property DATAPATH_DELAY $p]; set net_delay [get_property DATAPATH_NET_DELAY $p]; set route_pct [expr {$data_delay > 0 ? ($net_delay / $data_delay) * 100.0 : 0}]; set cat Unclassified; if {$src_clock != $dst_clock} { set cat CDC } elseif {$src_slr != $dst_slr && $src_clock == $dst_clock} { set cat SLR_Crossing } elseif {$max_fo > 1000 && $route_pct > 80} { set cat High_Fanout } elseif {$levels > 6} { set cat Long_Logic }; incr counts($cat); if {$slack < $worst($cat) || $counts($cat) == 1} { set worst($cat) $slack; set rep($cat) "$startpoint -> $endpoint (slack=$slack, levels=$levels, max_fo=$max_fo, route_pct=$route_pct)" } }; puts "CATEGORY_SUMMARY"; foreach k [list CDC SLR_Crossing High_Fanout Long_Logic Unclassified] { puts "$k count=$counts($k) worst_slack=$worst($k) representative=[string trim $rep($k)]" }} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+CATEGORY_SUMMARY
+CDC count=1 worst_slack=-0.300 representative=cdc_src_reg/C -> cdc_dst_reg/D (slack=-0.300, levels=0, max_fo=2, route_pct=65.8008658008658)
+SLR_Crossing count=65 worst_slack=-0.753 representative=slr0_stage2_reg[59]/C -> slr1_captured_reg[59]/D (slack=-0.753, levels=0, max_fo=2, route_pct=97.05113848450915)
+High_Fanout count=870 worst_slack=-0.193 representative=fanout_enable_reg/C -> fanout_corner[3].loads_reg[8071]/D (slack=-0.193, levels=1, max_fo=32769, route_pct=96.48804117468967)
+Long_Logic count=64 worst_slack=-0.460 representative=combo_data_in_reg[27]/C -> combo_result_reg[27]/D (slack=-0.460, levels=12, max_fo=2, route_pct=59.54451345755694)
+Unclassified count=0 worst_slack=0 representative=
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:igcmga074hx8:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:igcmga074hx8:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:3puwo76e2x0u===}
+INFO: [MCP 00-100] ===MCP_CMD_START:3puwo76e2x0u===
+puts "VSCSTART" ; set exitCode [catch {catch {unhighlight_objects [get_highlighted_objects]}; catch {unmark_objects [get_marked_objects]}; set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set cdc_path ""; set cdc_slack 0.0; foreach p $paths { set slack [get_property SLACK $p]; set src_clock [get_property STARTPOINT_CLOCK $p]; set dst_clock [get_property ENDPOINT_CLOCK $p]; if {$src_clock != $dst_clock} { if {$cdc_path eq "" || $slack < $cdc_slack} { set cdc_path $p; set cdc_slack $slack } } }; if {$cdc_path ne ""} { set startpin [get_property STARTPOINT_PIN $cdc_path]; set endpin [get_property ENDPOINT_PIN $cdc_path]; highlight_objects -color_index 1 [get_cells -of_objects $cdc_path]; highlight_objects -color_index 1 [get_nets -of_objects $cdc_path]; mark_objects -color red [get_pins $startpin]; mark_objects -color red [get_pins $endpin]; fit_objects [get_highlighted_objects]; report_timing -from [get_pins $startpin] -to [get_pins $endpin] -name CDC_Representative; puts "CDC_REPRESENTATIVE=$startpin -> $endpin slack=$cdc_slack"; } else { puts "CDC_REPRESENTATIVE=none"; }} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+invalid command name "fit_objects"
+VSCEND:1
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:3puwo76e2x0u:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:3puwo76e2x0u:1===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:p0jc4giw7bve===}
+INFO: [MCP 00-100] ===MCP_CMD_START:p0jc4giw7bve===
+puts "VSCSTART" ; set exitCode [catch {catch {unhighlight_objects [get_highlighted_objects]}; catch {unmark_objects [get_marked_objects]}; set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set cdc_path ""; set cdc_slack 0.0; foreach p $paths { set slack [get_property SLACK $p]; set src_clock [get_property STARTPOINT_CLOCK $p]; set dst_clock [get_property ENDPOINT_CLOCK $p]; if {$src_clock != $dst_clock} { if {$cdc_path eq "" || $slack < $cdc_slack} { set cdc_path $p; set cdc_slack $slack } } }; if {$cdc_path ne ""} { set startpin [get_property STARTPOINT_PIN $cdc_path]; set endpin [get_property ENDPOINT_PIN $cdc_path]; highlight_objects -color_index 1 [get_cells -of_objects $cdc_path]; highlight_objects -color_index 1 [get_nets -of_objects $cdc_path]; mark_objects -color red [get_pins $startpin]; mark_objects -color red [get_pins $endpin]; catch {zoom_fit}; report_timing -from [get_pins $startpin] -to [get_pins $endpin] -name CDC_Representative; puts "CDC_REPRESENTATIVE=$startpin -> $endpin slack=$cdc_slack"; } else { puts "CDC_REPRESENTATIVE=none"; }} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Common 17-708] report_timing: The '-name' option will be ignored because it is only relevant in GUI mode.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+CDC_REPRESENTATIVE=cdc_src_reg/C -> cdc_dst_reg/D slack=-0.300
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:p0jc4giw7bve:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:p0jc4giw7bve:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:mionbw2ppdvc===}
+INFO: [MCP 00-100] ===MCP_CMD_START:mionbw2ppdvc===
+puts "VSCSTART" ; set exitCode [catch {set startpin [get_property STARTPOINT_PIN [get_timing_paths -max_paths 1 -slack_lesser_than 0 -filter {STARTPOINT_CLOCK != ENDPOINT_CLOCK}]]; set endpin [get_property ENDPOINT_PIN [get_timing_paths -max_paths 1 -slack_lesser_than 0 -filter {STARTPOINT_CLOCK != ENDPOINT_CLOCK}]]; report_timing -from [get_pins $startpin] -to [get_pins $endpin] -max_paths 1 -delay_type max -return_string} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date              : Fri Aug 21 15:49:37 2026
+| Host              : amd-VirtualBox running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing -from [get_pins {slr1_captured_reg[59]/D}] -to [get_pins {slr1_captured_reg[59]/D}] -max_paths 1 -delay_type max -return_string
+| Design            : top_design
+| Device            : xcvu5p-flva2104
+| Speed File        : -2  PRODUCTION 1.28 03-30-2022
+| Design State      : Routed
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (VIOLATED) :        -0.753ns  (required time - arrival time)
+  Source:                 slr0_stage2_reg[59]/C
+                            (rising edge-triggered cell FDCE clocked by clk_slr_mmcm1_ip  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Destination:            slr1_captured_reg[59]/D
+                            (rising edge-triggered cell FDCE clocked by clk_slr_mmcm1_ip  {rise@0.000ns fall@1.000ns period=2.000ns})
+  Path Group:             clk_slr_mmcm1_ip
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            2.000ns  (clk_slr_mmcm1_ip rise@2.000ns - clk_slr_mmcm1_ip rise@0.000ns)
+  Data Path Delay:        2.679ns  (logic 0.079ns (2.949%)  route 2.600ns (97.051%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.120ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    3.608ns = ( 5.608 - 2.000 ) 
+    Source Clock Delay      (SCD):    3.163ns
+    Clock Pessimism Removal (CPR):    -0.326ns
+  Clock Uncertainty:      0.060ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.097ns
+    Phase Error              (PE):    0.000ns
+  Inter-SLR Compensation: 0.159ns  ((DCD - CCD) * PF)
+    Destination Clock Delay (DCD):    3.608ns
+    Common Clock Delay      (CCD):    2.551ns
+    Prorating Factor         (PF):    0.150
+  Clock Net Delay (Source):      2.004ns (routing 1.066ns, distribution 0.938ns)
+  Clock Net Delay (Destination): 2.030ns (routing 0.972ns, distribution 1.058ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    PBlock               Netlist Resource(s)
+  -------------------------------------------------------------------    ----------------------------------------
+                         (clock clk_slr_mmcm1_ip rise edge)
+                                                      0.000     0.000 r                       
+    AU14                                              0.000     0.000 r                       sys_clk (IN)
+                         net (fo=0)                   0.000     0.000                         mmcm1_inst/inst/clkin1_ibuf/I
+    AU14                 INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.623     0.623 r                       mmcm1_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     0.623                         mmcm1_inst/inst/clkin1_ibuf/OUT
+    AU14                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     0.623 r                       mmcm1_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.384     1.007                         mmcm1_inst/inst/clk_in1_mmcm1_ip
+    MMCM_X1Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.127     0.880 r                       mmcm1_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.251     1.131                         mmcm1_inst/inst/clk_slr_mmcm1_ip
+    BUFGCE_X1Y72         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.028     1.159 r                       mmcm1_inst/inst/clkout2_buf/O
+    X2Y4 (CLOCK_ROOT)    net (fo=258, routed)         2.004     3.163                         clk_slr
+    SLICE_X54Y250        FDCE                                         r  pblock_slr0_src      slr0_stage2_reg[59]/C
+  -------------------------------------------------------------------    ----------------------------------------
+    SLICE_X54Y250        FDCE (Prop_GFF_SLICEL_C_Q)
+                                                      0.079     3.242 r  pblock_slr0_src      slr0_stage2_reg[59]/Q
+                         net (fo=1, routed)           2.600     5.842                         slr0_stage2[59]
+    SLR Crossing[0->1]   
+    SLICE_X114Y313       FDCE                                         r  pblock_slr1_dst      slr1_captured_reg[59]/D
+  -------------------------------------------------------------------    ----------------------------------------
+
+                         (clock clk_slr_mmcm1_ip rise edge)
+                                                      2.000     2.000 r                       
+    AU14                                              0.000     2.000 r                       sys_clk (IN)
+                         net (fo=0)                   0.000     2.000                         mmcm1_inst/inst/clkin1_ibuf/I
+    AU14                 INBUF (Prop_INBUF_HPIOB_M_PAD_O)
+                                                      0.372     2.372 r                       mmcm1_inst/inst/clkin1_ibuf/INBUF_INST/O
+                         net (fo=1, routed)           0.000     2.372                         mmcm1_inst/inst/clkin1_ibuf/OUT
+    AU14                 IBUFCTRL (Prop_IBUFCTRL_HPIOB_M_I_O)
+                                                      0.000     2.372 r                       mmcm1_inst/inst/clkin1_ibuf/IBUFCTRL_INST/O
+                         net (fo=1, routed)           0.333     2.705                         mmcm1_inst/inst/clk_in1_mmcm1_ip
+    MMCM_X1Y3            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.630     3.335 r                       mmcm1_inst/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.220     3.555                         mmcm1_inst/inst/clk_slr_mmcm1_ip
+    BUFGCE_X1Y72         BUFGCE (Prop_BUFCE_BUFGCE_I_O)
+                                                      0.024     3.579 r                       mmcm1_inst/inst/clkout2_buf/O
+    X2Y4 (CLOCK_ROOT)    net (fo=258, routed)         2.030     5.608                         clk_slr
+    SLR Crossing[0->1]   
+    SLICE_X114Y313       FDCE                                         r  pblock_slr1_dst      slr1_captured_reg[59]/C
+                         clock pessimism             -0.326     5.282                           
+                         inter-SLR compensation      -0.159     5.124                           
+                         clock uncertainty           -0.060     5.064                           
+    SLICE_X114Y313       FDCE (Setup_HFF2_SLICEL_C_D)
+                                                      0.025     5.089    pblock_slr1_dst        slr1_captured_reg[59]
+  -------------------------------------------------------------------
+                         required time                          5.089                           
+                         arrival time                          -5.842                           
+  -------------------------------------------------------------------
+                         slack                                 -0.753                           
+
+
+
+
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:mionbw2ppdvc:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:mionbw2ppdvc:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:4cna5wecl8pw===}
+INFO: [MCP 00-100] ===MCP_CMD_START:4cna5wecl8pw===
+puts "VSCSTART" ; set exitCode [catch {catch {unhighlight_objects [get_highlighted_objects]}; catch {unmark_objects [get_marked_objects]}; set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set best_path ""; set best_slack 0.0; foreach p $paths { set slack [get_property SLACK $p]; set src_clock [get_property STARTPOINT_CLOCK $p]; set dst_clock [get_property ENDPOINT_CLOCK $p]; set startpoint [get_property STARTPOINT_PIN $p]; set endpoint [get_property ENDPOINT_PIN $p]; set nets [get_nets -of_objects $p]; set max_fo 0; foreach n $nets { set fo [get_property FLAT_PIN_COUNT $n]; if {$fo > $max_fo} { set max_fo $fo } }; set data_delay [get_property DATAPATH_DELAY $p]; set net_delay [get_property DATAPATH_NET_DELAY $p]; set route_pct [expr {$data_delay > 0 ? ($net_delay / $data_delay) * 100.0 : 0}]; set src_cell [get_cells -of_objects [get_pins $startpoint]]; set dst_cell [get_cells -of_objects [get_pins $endpoint]]; set src_slr [lindex [get_slrs -of_objects $src_cell] 0]; set dst_slr [lindex [get_slrs -of_objects $dst_cell] 0]; if {$src_slr != $dst_slr && $src_clock == $dst_clock && ($best_path eq "" || $slack < $best_slack)} { set best_path $p; set best_slack $slack; } }; if {$best_path ne ""} { set startpin [get_property STARTPOINT_PIN $best_path]; set endpin [get_property ENDPOINT_PIN $best_path]; highlight_objects -color_index 3 [get_cells -of_objects $best_path]; highlight_objects -color_index 3 [get_nets -of_objects $best_path]; mark_objects -color blue [get_pins $startpin]; mark_objects -color blue [get_pins $endpin]; catch {zoom_fit}; report_timing -from [get_pins $startpin] -to [get_pins $endpin] -name SLR_Representative; puts "SLR_REPRESENTATIVE=$startpin -> $endpin slack=$best_slack"; } else { puts "SLR_REPRESENTATIVE=none"; }} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Common 17-708] report_timing: The '-name' option will be ignored because it is only relevant in GUI mode.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+SLR_REPRESENTATIVE=slr0_stage2_reg[59]/C -> slr1_captured_reg[59]/D slack=-0.753
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:4cna5wecl8pw:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:4cna5wecl8pw:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:y3irav1dnnwa===}
+INFO: [MCP 00-100] ===MCP_CMD_START:y3irav1dnnwa===
+puts "VSCSTART" ; set exitCode [catch {set path [get_timing_paths -max_paths 1 -slack_lesser_than 0 -filter {STARTPOINT_CLOCK == ENDPOINT_CLOCK && STARTPOINT_CLOCK == "clk_slr_mmcm1_ip" && SLACK < 0}]; set sp [get_property STARTPOINT_PIN $path]; set ep [get_property ENDPOINT_PIN $path]; report_timing -from [get_pins $sp] -to [get_pins $ep] -max_paths 1 -delay_type max -return_string} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Vivado 12-975] No timing paths matched 'get_timing_paths -max_paths 1 -slack_lesser_than 0 -filter {STARTPOINT_CLOCK == ENDPOINT_CLOCK && STARTPOINT_CLOCK == "clk_slr_mmcm1_ip" && SLACK < 0}'.
+ERROR: [Common 17-55] 'get_property' expects at least one object.
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+
+VSCEND:1
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:y3irav1dnnwa:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:y3irav1dnnwa:1===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:84s4anae6slj===}
+INFO: [MCP 00-100] ===MCP_CMD_START:84s4anae6slj===
+puts "VSCSTART" ; set exitCode [catch {catch {unhighlight_objects [get_highlighted_objects]}; catch {unmark_objects [get_marked_objects]}; set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set best_path ""; set best_slack 0.0; foreach p $paths { set slack [get_property SLACK $p]; set startpoint [get_property STARTPOINT_PIN $p]; set endpoint [get_property ENDPOINT_PIN $p]; set nets [get_nets -of_objects $p]; set max_fo 0; foreach n $nets { set fo [get_property FLAT_PIN_COUNT $n]; if {$fo > $max_fo} { set max_fo $fo } }; set data_delay [get_property DATAPATH_DELAY $p]; set net_delay [get_property DATAPATH_NET_DELAY $p]; set route_pct [expr {$data_delay > 0 ? ($net_delay / $data_delay) * 100.0 : 0}]; if {$max_fo > 1000 && $route_pct > 80 && ($best_path eq "" || $slack < $best_slack)} { set best_path $p; set best_slack $slack } }; if {$best_path ne ""} { set startpin [get_property STARTPOINT_PIN $best_path]; set endpin [get_property ENDPOINT_PIN $best_path]; highlight_objects -color_index 6 [get_cells -of_objects $best_path]; highlight_objects -color_index 6 [get_nets -of_objects $best_path]; mark_objects -color orange [get_pins $startpin]; mark_objects -color orange [get_pins $endpin]; catch {zoom_fit}; report_timing -from [get_pins $startpin] -to [get_pins $endpin] -name HighFanout_Representative; puts "HIGH_FANOUT_REPRESENTATIVE=$startpin -> $endpin slack=$best_slack"; } else { puts "HIGH_FANOUT_REPRESENTATIVE=none"; }} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Common 17-708] report_timing: The '-name' option will be ignored because it is only relevant in GUI mode.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+HIGH_FANOUT_REPRESENTATIVE=fanout_enable_reg/C -> fanout_corner[3].loads_reg[8071]/D slack=-0.193
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:84s4anae6slj:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:84s4anae6slj:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:1xkgidbfjja0===}
+INFO: [MCP 00-100] ===MCP_CMD_START:1xkgidbfjja0===
+puts "VSCSTART" ; set exitCode [catch {catch {unhighlight_objects [get_highlighted_objects]}; catch {unmark_objects [get_marked_objects]}; set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set best_path ""; set best_slack 0.0; set best_levels 0; foreach p $paths { set slack [get_property SLACK $p]; set levels [get_property LOGIC_LEVELS $p]; set startpoint [get_property STARTPOINT_PIN $p]; set endpoint [get_property ENDPOINT_PIN $p]; set src_clock [get_property STARTPOINT_CLOCK $p]; set dst_clock [get_property ENDPOINT_CLOCK $p]; set nets [get_nets -of_objects $p]; set max_fo 0; foreach n $nets { set fo [get_property FLAT_PIN_COUNT $n]; if {$fo > $max_fo} { set max_fo $fo } }; set data_delay [get_property DATAPATH_DELAY $p]; set net_delay [get_property DATAPATH_NET_DELAY $p]; set route_pct [expr {$data_delay > 0 ? ($net_delay / $data_delay) * 100.0 : 0}]; set src_slr [lindex [get_slrs -of_objects [get_cells -of_objects [get_pins $startpoint]]] 0]; set dst_slr [lindex [get_slrs -of_objects [get_cells -of_objects [get_pins $endpoint]]] 0]; if {$src_clock == $dst_clock && $src_slr == $dst_slr && $levels > 6 && ($best_path eq "" || $slack < $best_slack)} { set best_path $p; set best_slack $slack; set best_levels $levels } }; if {$best_path ne ""} { set startpin [get_property STARTPOINT_PIN $best_path]; set endpin [get_property ENDPOINT_PIN $best_path]; highlight_objects -color_index 4 [get_cells -of_objects $best_path]; highlight_objects -color_index 4 [get_nets -of_objects $best_path]; mark_objects -color green [get_pins $startpin]; mark_objects -color green [get_pins $endpin]; catch {zoom_fit}; report_timing -from [get_pins $startpin] -to [get_pins $endpin] -name LongLogic_Representative; puts "LONG_LOGIC_REPRESENTATIVE=$startpin -> $endpin slack=$best_slack levels=$best_levels"; } else { puts "LONG_LOGIC_REPRESENTATIVE=none"; }} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+WARNING: [Common 17-708] report_timing: The '-name' option will be ignored because it is only relevant in GUI mode.
+INFO: [Timing 38-78] ReportTimingParams: -from_pins  -to_pins  -max_paths 1 -nworst 1 -delay_type max -sort_by slack.
+LONG_LOGIC_REPRESENTATIVE=combo_data_in_reg[27]/C -> combo_result_reg[27]/D slack=-0.460 levels=12
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:1xkgidbfjja0:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:1xkgidbfjja0:0===
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:arzj5wndakky===}
+INFO: [MCP 00-100] ===MCP_CMD_START:arzj5wndakky===
+puts "VSCSTART" ; set exitCode [catch {catch {unhighlight_objects [get_highlighted_objects]}; catch {unmark_objects [get_marked_objects]}; set paths [get_timing_paths -max_paths 1000 -slack_lesser_than 0]; set cdc_path ""; set slr_path ""; set fanout_path ""; set logic_path ""; set cdc_slack 0.0; set slr_slack 0.0; set fanout_slack 0.0; set logic_slack 0.0; foreach p $paths { set slack [get_property SLACK $p]; set src_clock [get_property STARTPOINT_CLOCK $p]; set dst_clock [get_property ENDPOINT_CLOCK $p]; set startpoint [get_property STARTPOINT_PIN $p]; set endpoint [get_property ENDPOINT_PIN $p]; set nets [get_nets -of_objects $p]; set max_fo 0; foreach n $nets { set fo [get_property FLAT_PIN_COUNT $n]; if {$fo > $max_fo} { set max_fo $fo } }; set levels [get_property LOGIC_LEVELS $p]; set data_delay [get_property DATAPATH_DELAY $p]; set net_delay [get_property DATAPATH_NET_DELAY $p]; set route_pct [expr {$data_delay > 0 ? ($net_delay / $data_delay) * 100.0 : 0}]; set src_cell [get_cells -of_objects [get_pins $startpoint]]; set dst_cell [get_cells -of_objects [get_pins $endpoint]]; set src_slr [lindex [get_slrs -of_objects $src_cell] 0]; set dst_slr [lindex [get_slrs -of_objects $dst_cell] 0]; set cat "Unclassified"; if {$src_clock != $dst_clock} { set cat CDC } elseif {$src_slr != $dst_slr && $src_clock == $dst_clock} { set cat SLR_Crossing } elseif {$max_fo > 1000 && $route_pct > 80} { set cat High_Fanout } elseif {$levels > 6} { set cat Long_Logic }; switch -- $cat { CDC { if {$cdc_path eq "" || $slack < $cdc_slack} { set cdc_path $p; set cdc_slack $slack } } SLR_Crossing { if {$slr_path eq "" || $slack < $slr_slack} { set slr_path $p; set slr_slack $slack } } High_Fanout { if {$fanout_path eq "" || $slack < $fanout_slack} { set fanout_path $p; set fanout_slack $slack } } Long_Logic { if {$logic_path eq "" || $slack < $logic_slack} { set logic_path $p; set logic_slack $slack } } }; }; if {$cdc_path ne ""} { highlight_objects -color_index 1 [get_cells -of_objects $cdc_path]; highlight_objects -color_index 1 [get_nets -of_objects $cdc_path]; mark_objects -color red [get_pins [get_property STARTPOINT_PIN $cdc_path]]; mark_objects -color red [get_pins [get_property ENDPOINT_PIN $cdc_path]]; puts "CDC_PATH=[get_property STARTPOINT_PIN $cdc_path] -> [get_property ENDPOINT_PIN $cdc_path] slack=$cdc_slack"; }; if {$slr_path ne ""} { highlight_objects -color_index 3 [get_cells -of_objects $slr_path]; highlight_objects -color_index 3 [get_nets -of_objects $slr_path]; mark_objects -color blue [get_pins [get_property STARTPOINT_PIN $slr_path]]; mark_objects -color blue [get_pins [get_property ENDPOINT_PIN $slr_path]]; puts "SLR_PATH=[get_property STARTPOINT_PIN $slr_path] -> [get_property ENDPOINT_PIN $slr_path] slack=$slr_slack"; }; if {$fanout_path ne ""} { highlight_objects -color_index 6 [get_cells -of_objects $fanout_path]; highlight_objects -color_index 6 [get_nets -of_objects $fanout_path]; mark_objects -color orange [get_pins [get_property STARTPOINT_PIN $fanout_path]]; mark_objects -color orange [get_pins [get_property ENDPOINT_PIN $fanout_path]]; puts "FANOUT_PATH=[get_property STARTPOINT_PIN $fanout_path] -> [get_property ENDPOINT_PIN $fanout_path] slack=$fanout_slack"; }; if {$logic_path ne ""} { highlight_objects -color_index 4 [get_cells -of_objects $logic_path]; highlight_objects -color_index 4 [get_nets -of_objects $logic_path]; mark_objects -color green [get_pins [get_property STARTPOINT_PIN $logic_path]]; mark_objects -color green [get_pins [get_property ENDPOINT_PIN $logic_path]]; puts "LOGIC_PATH=[get_property STARTPOINT_PIN $logic_path] -> [get_property ENDPOINT_PIN $logic_path] slack=$logic_slack"; }; catch {zoom_fit}; puts "ALL_REPRESENTATIVE_PATHS_DISPLAYED";} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+WARNING: [Timing 38-164] This design has multiple clocks. Inter clock paths are considered valid unless explicitly excluded by timing constraints such as set_clock_groups or set_false_path.
+CDC_PATH=cdc_src_reg/C -> cdc_dst_reg/D slack=-0.300
+SLR_PATH=slr0_stage2_reg[59]/C -> slr1_captured_reg[59]/D slack=-0.753
+FANOUT_PATH=fanout_enable_reg/C -> fanout_corner[3].loads_reg[8071]/D slack=-0.193
+LOGIC_PATH=combo_data_in_reg[27]/C -> combo_result_reg[27]/D slack=-0.460
+ALL_REPRESENTATIVE_PATHS_DISPLAYED
+
+VSCEND:0
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:arzj5wndakky:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:arzj5wndakky:0===

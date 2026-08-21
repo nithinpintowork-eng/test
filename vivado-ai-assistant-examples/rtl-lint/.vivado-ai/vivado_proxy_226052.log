@@ -1,0 +1,10 @@
+2026/08/21 15:05:54.494209 vivado-proxy: starting PID=226052 host=amd-VirtualBox go=go1.25.11 GOARCH=amd64 GOOS=linux
+2026/08/21 15:05:54.494895 vivado-proxy: listening on 127.0.0.1:38869
+2026/08/21 15:05:54.498092 vivado-proxy: spawning: [/opt/amd/2025.2/Vivado/bin/vivado -mode tcl -log .vivado-ai/vivado_04954482_9d183575.log -journal .vivado-ai/vivado_04954482_9d183575.jou -notrace -source .vivado-ai/init_04954482_9d183575.tcl]
+2026/08/21 15:05:54.500438 vivado-proxy: child PID 226061
+2026/08/21 15:05:54.501720 vivado-proxy: output stream client connected from 127.0.0.1:55284
+2026/08/21 15:05:54.501845 vivado-proxy: output stream resuming from stdout=0 stderr=0
+2026/08/21 15:06:10.207837 vivado-proxy: HELLO handshake complete, protocol v2
+2026/08/21 15:06:10.207970 vivado-proxy: config webserver_url = http://localhost:8088
+2026/08/21 15:06:10.208034 vivado-proxy: config log_file_path = /home/amd/training/vivado-ai-assistant-examples/rtl-lint/.vivado-ai/vivado_04954482_9d183575.log
+2026/08/21 15:06:22.084732 vivado-proxy: exec [k7jc6qvtiz3a] req=vivado-20260821-150554-cmd-1 open_project /home/amd/training/vivado-ai-assistant-examples/rtl-lint/packet_processor/packet_processor.xpr; set top [get_property top [current_fileset]]; if {$top eq ""} { set top [find_top] }; set part [get_property part [current_project]]; file mkdir /home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado_agentic_ai_reports/rtl-lint; set report "/home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado_agentic_ai_reports/rtl-lint/packet_processor_lint.rpt"; synth_design -top $top -part $part -lint -file $report; return [list $top $part [file size $report]]

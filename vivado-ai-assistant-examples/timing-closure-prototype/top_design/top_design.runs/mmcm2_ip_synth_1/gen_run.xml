@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="mmcm2_ip_synth_1" LaunchPart="xcvu5p-flva2104-2-e" LaunchTime="1787305529">
+  <File Type="VDS-TIMING-PB" Name="mmcm2_ip_timing_summary_synth.pb"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="mmcm2_ip_timing_summary_synth.rpt"/>
+  <File Type="RDS-RDS" Name="mmcm2_ip.vds"/>
+  <File Type="REPORTS-TCL" Name="mmcm2_ip_reports.tcl"/>
+  <File Type="PA-TCL" Name="mmcm2_ip.tcl"/>
+  <File Type="RDS-DCP" Name="mmcm2_ip.dcp"/>
+  <File Type="RDS-PROPCONSTRS" Name="mmcm2_ip_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="mmcm2_ip_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="mmcm2_ip_utilization_synth.pb"/>
+  <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/mmcm2_ip" RelGenDir="$PGENDIR/mmcm2_ip">
+    <File Path="$PSRCDIR/sources_1/ip/mmcm2_ip/mmcm2_ip.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="mmcm2_ip"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/mmcm2_ip" RelGenDir="$PGENDIR/mmcm2_ip">
+    <File Path="$PSRCDIR/sources_1/ip/mmcm2_ip/mmcm2_ip.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="mmcm2_ip"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+      <Desc>Vivado Synthesis Defaults</Desc>
+    </StratHandle>
+    <Step Id="synth_design"/>
+  </Strategy>
+</GenRun>

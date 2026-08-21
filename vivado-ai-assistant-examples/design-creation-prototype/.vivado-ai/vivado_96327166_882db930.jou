@@ -1,0 +1,28 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Aug 21 12:42:10 2026
+# Process ID         : 152415
+# Current directory  : /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype
+# Command line       : vivado -mode tcl -log .vivado-ai/vivado_96327166_882db930.log -journal .vivado-ai/vivado_96327166_882db930.jou -notrace -source .vivado-ai/init_96327166_882db930.tcl
+# Log file           : /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype/.vivado-ai/vivado_96327166_882db930.log
+# Journal file       : /home/amd/training/vivado-ai-assistant-examples/design-creation-prototype/.vivado-ai/vivado_96327166_882db930.jou
+# Running On         : amd-VirtualBox
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Xeon(R) Gold 6148 CPU @ 2.40GHz
+# CPU Frequency      : 2394.374 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33652 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35799 MB
+# Available Virtual  : 31801 MB
+#-----------------------------------------------------------
+source .vivado-ai/init_96327166_882db930.tcl -notrace
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:sz3jgclme2nx===}
+start_gui
+send_msg_id {MCP 00-101} INFO {===MCP_CMD_END:sz3jgclme2nx:0===}

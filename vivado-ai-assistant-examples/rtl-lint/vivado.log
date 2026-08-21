@@ -1,0 +1,58 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Aug 21 14:44:31 2026
+# Process ID         : 223794
+# Current directory  : /home/amd/training/vivado-ai-assistant-examples/rtl-lint
+# Command line       : vivado -mode batch -source recreate_project.tcl
+# Log file           : /home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado.log
+# Journal file       : /home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado.jou
+# Running On         : amd-VirtualBox
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Xeon(R) Gold 6148 CPU @ 2.40GHz
+# CPU Frequency      : 2394.374 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33652 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35799 MB
+# Available Virtual  : 25519 MB
+#-----------------------------------------------------------
+source recreate_project.tcl
+# set project_name "packet_processor"
+# set project_dir  [file join [pwd] $project_name]
+# set part         "xcvu9p-flga2104-2L-e"
+# set top          "packet_processor"
+# if {[file exists $project_dir]} {
+#     file delete -force $project_dir
+# }
+# create_project $project_name $project_dir -part $part -force
+# set_property target_language Verilog [current_project]
+# add_files -fileset sources_1 [file join [pwd] src packet_processor.sv]
+# add_files -fileset constrs_1 [file join [pwd] constraints packet_processor.xdc]
+# set_property top $top [current_fileset]
+# update_compile_order -fileset sources_1
+# puts ""
+
+# puts "============================================"
+============================================
+# puts "Project created: $project_dir/${project_name}.xpr"
+Project created: /home/amd/training/vivado-ai-assistant-examples/rtl-lint/packet_processor/packet_processor.xpr
+# puts "Top module: $top"
+Top module: packet_processor
+# puts "Part: $part"
+Part: xcvu9p-flga2104-2L-e
+# puts "============================================"
+============================================
+# puts ""
+
+# puts "To run RTL lint:"
+To run RTL lint:
+# puts "  synth_design -rtl -name rtl_1 -lint"
+  synth_design -rtl -name rtl_1 -lint
+# puts ""
+
+INFO: [Common 17-206] Exiting Vivado at Fri Aug 21 14:44:45 2026...

@@ -1,0 +1,8 @@
+ASSIGN-3,Shifter overflow,>>,N/A,packet_processor,packet_processor.sv,116
+ASSIGN-6,Bit(s) not used,debug_status,0,packet_processor,packet_processor.sv,48
+INFER-1,Inferred latch,next_state_reg,N/A,packet_processor,packet_processor.sv,69
+INFER-1,Inferred latch,rx_ready_reg,N/A,packet_processor,packet_processor.sv,140
+INFER-1,Inferred latch,tx_data_reg,N/A,packet_processor,packet_processor.sv,138
+INFER-1,Inferred latch,tx_valid_reg,N/A,packet_processor,packet_processor.sv,139
+INFER-2,Incomplete case statement,,N/A,packet_processor,packet_processor.sv,66
+INFER-2,Incomplete case statement,,N/A,packet_processor,packet_processor.sv,136

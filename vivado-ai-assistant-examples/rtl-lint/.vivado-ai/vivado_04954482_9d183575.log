@@ -1,0 +1,121 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 12:34:56 MST 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Fri Aug 21 15:05:57 2026
+# Process ID         : 226110
+# Current directory  : /home/amd/training/vivado-ai-assistant-examples/rtl-lint
+# Command line       : vivado -mode tcl -log .vivado-ai/vivado_04954482_9d183575.log -journal .vivado-ai/vivado_04954482_9d183575.jou -notrace -source .vivado-ai/init_04954482_9d183575.tcl
+# Log file           : /home/amd/training/vivado-ai-assistant-examples/rtl-lint/.vivado-ai/vivado_04954482_9d183575.log
+# Journal file       : /home/amd/training/vivado-ai-assistant-examples/rtl-lint/.vivado-ai/vivado_04954482_9d183575.jou
+# Running On         : amd-VirtualBox
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : Intel(R) Xeon(R) Gold 6148 CPU @ 2.40GHz
+# CPU Frequency      : 2394.374 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33652 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 35799 MB
+# Available Virtual  : 31634 MB
+#-----------------------------------------------------------
+source .vivado-ai/init_04954482_9d183575.tcl -notrace
+INFO: [Common 17-1674] Started webserver at http://localhost:8088
+set_param -quiet messaging.defaultLimit 10000000
+send_msg_id {MCP 00-100} INFO {===MCP_CMD_START:k7jc6qvtiz3a===}
+INFO: [MCP 00-100] ===MCP_CMD_START:k7jc6qvtiz3a===
+puts "VSCSTART" ; set exitCode [catch {open_project /home/amd/training/vivado-ai-assistant-examples/rtl-lint/packet_processor/packet_processor.xpr; set top [get_property top [current_fileset]]; if {$top eq ""} { set top [find_top] }; set part [get_property part [current_project]]; file mkdir /home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado_agentic_ai_reports/rtl-lint; set report "/home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado_agentic_ai_reports/rtl-lint/packet_processor_lint.rpt"; synth_design -top $top -part $part -lint -file $report; return [list $top $part [file size $report]]} result] ; catch {flush stdout} ; catch {flush stderr} ; puts $result ; puts "VSCEND:$exitCode"
+VSCSTART
+INFO: [filemgmt 56-3] Default IP Output Path : Could not find the directory '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/packet_processor/packet_processor.gen/sources_1'.
+Scanning sources...
+Finished scanning sources
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vrk160:part0:1.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vrk160/1.0/board.xml as part xcvr1602-vsva2488-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:vrk160:part0:1.1 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/vrk160/1.1/board.xml as part xcvr1602-vsva2488-2mp-e-s-es1 specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu208ld:part0:2.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu208ld/production/2.0/board.xml as part xczu58dr-fsvg1517-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu216ld:part0:2.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu216ld/production/2.0/board.xml as part xczu59dr-ffvf1760-2-i specified in board_part file is either invalid or not available
+WARNING: [Board 49-26] cannot add Board Part xilinx.com:zcu670ld:part0:1.0 available at /opt/amd/2025.2/data/xhub/boards/XilinxBoardStore/boards/Xilinx/zcu670ld/1.0/board.xml as part xczu57dr-fsve1156-2-i specified in board_part file is either invalid or not available
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+Command: synth_design -top packet_processor -part xcvu9p-flga2104-2L-e -lint -file /home/amd/training/vivado-ai-assistant-examples/rtl-lint/vivado_agentic_ai_reports/rtl-lint/packet_processor_lint.rpt
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xcvu9p'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xcvu9p'
+INFO: [Common 17-1540] The version limit for your license is '2026.07' and has expired for new software. A version limit expiration means that, although you may be able to continue to use the current version of tools or IP with this license, you will not be eligible for new releases.
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 226201
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 2139.988 ; gain = 462.039 ; free physical = 18950 ; free virtual = 28938
+---------------------------------------------------------------------------------
+Clean up Linter database...
+INFO: [Synth 8-6157] synthesizing module 'packet_processor' [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:7]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:66]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:105]
+INFO: [Synth 8-155] case statement is not full and has no default [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:136]
+WARNING: [Synth 8-6014] Unused sequential element pkt_priority_reg was removed.  [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:115]
+WARNING: [Synth 8-6014] Unused sequential element payload_offset_reg was removed.  [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:116]
+WARNING: [Synth 8-6014] Unused sequential element debug_status_reg was removed.  [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:169]
+WARNING: [Synth 8-87] always_comb on 'next_state_reg' did not result in combinational logic [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:69]
+WARNING: [Synth 8-87] always_comb on 'tx_data_reg' did not result in combinational logic [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:138]
+WARNING: [Synth 8-87] always_comb on 'tx_valid_reg' did not result in combinational logic [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:139]
+WARNING: [Synth 8-87] always_comb on 'rx_ready_reg' did not result in combinational logic [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:140]
+INFO: [Synth 8-6155] done synthesizing module 'packet_processor' (1#1) [/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv:7]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2224.957 ; gain = 547.008 ; free physical = 18848 ; free virtual = 28838
+---------------------------------------------------------------------------------
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Aug 21 15:06:43 2026
+| Host         : amd-VirtualBox running 64-bit Ubuntu 22.04.5 LTS
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+RTL Linter Report
+
+Table of Contents
+-----------------
+1. Summary
+
+1. Summary
+----------
+
++----------+------------------+--------------+----------+
+| Rule ID  | Severity         | # Violations | # Waived |
++----------+------------------+--------------+----------+
+| ASSIGN-3 | CRITICAL WARNING | 1            | 0        |
+| ASSIGN-6 | WARNING          | 1            | 0        |
+| INFER-1  | CRITICAL WARNING | 4            | 0        |
+| INFER-2  | CRITICAL WARNING | 2            | 0        |
++----------+------------------+--------------+----------+
+
+
+CRITICAL WARNING: [Synth 37-92] [ASSIGN-3]Right-hand side of operator >> in expression (rx_data[3:0] >> 14) exceeds the range of left-hand side.LHS width: 13, RHS value: 14.
+RTL Name '>>', Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 116
+WARNING: [Synth 37-93] [ASSIGN-6]Signal 'debug_status' was assigned but not read. 
+RTL Name 'debug_status', Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 48.
+CRITICAL WARNING: [Synth 37-88] [INFER-1]Inferred latch found for next_state_reg. 
+RTL Name 'next_state_reg', Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 69.
+CRITICAL WARNING: [Synth 37-88] [INFER-1]Inferred latch found for rx_ready_reg. 
+RTL Name 'rx_ready_reg', Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 140.
+CRITICAL WARNING: [Synth 37-88] [INFER-1]Inferred latch found for tx_data_reg. 
+RTL Name 'tx_data_reg', Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 138.
+CRITICAL WARNING: [Synth 37-88] [INFER-1]Inferred latch found for tx_valid_reg. 
+RTL Name 'tx_valid_reg', Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 139.
+CRITICAL WARNING: [Synth 37-75] [INFER-2]Case statement items not fully specified and does not have a default item. 
+Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 66.
+CRITICAL WARNING: [Synth 37-75] [INFER-2]Case statement items not fully specified and does not have a default item. 
+Hierarchy 'packet_processor', File '/home/amd/training/vivado-ai-assistant-examples/rtl-lint/src/packet_processor.sv', Line 136.
+INFO: [Synth 37-85] Total of 8 linter message(s) generated.
+INFO: [Synth 37-45] Linter Run Finished!
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 2236.832 ; gain = 558.883 ; free physical = 18852 ; free virtual = 28841
+INFO: [Common 17-83] Releasing license: Synthesis
+14 Infos, 14 Warnings, 7 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:16 ; elapsed = 00:00:18 . Memory (MB): peak = 2236.840 ; gain = 558.891 ; free physical = 18874 ; free virtual = 28864
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 1853.682; main = 1500.518; forked = 353.164
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3230.844; main = 2236.836; forked = 994.023
+packet_processor xcvu9p-flga2104-2L-e 3460
+VSCEND:2
+send_msg_id {MCP 00-101} INFO "===MCP_CMD_END:k7jc6qvtiz3a:$exitCode==="
+INFO: [MCP 00-101] ===MCP_CMD_END:k7jc6qvtiz3a:2===

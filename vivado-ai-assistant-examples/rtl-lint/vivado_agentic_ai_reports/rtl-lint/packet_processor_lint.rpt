@@ -1,0 +1,46 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Fri Aug 21 15:06:43 2026
+| Host         : amd-VirtualBox running 64-bit Ubuntu 22.04.5 LTS
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+RTL Linter Report
+
+Table of Contents
+-----------------
+1. Summary
+2. Expanded
+
+1. Summary
+----------
+
++----------+------------------+--------------+----------+-----------------------------------------------------------------------------+
+| Rule ID  | Severity         | # Violations | # Waived | Message Template                                                            |
++----------+------------------+--------------+----------+-----------------------------------------------------------------------------+
+| ASSIGN-3 | CRITICAL WARNING | 1            | 0        | RHS of operator '(rtl_name)' exceeds LHS range                              |
+| ASSIGN-6 | WARNING          | 1            | 0        | Some bits in '(rtl_name)' are not read. First unread bit index is '(info)'. |
+| INFER-1  | CRITICAL WARNING | 4            | 0        | Inferred latch for signal '(rtl_name)'                                      |
+| INFER-2  | CRITICAL WARNING | 2            | 0        | Case statement conditions not fully specified                               |
++----------+------------------+--------------+----------+-----------------------------------------------------------------------------+
+
+
+2. Expanded
+-----------
+
++----------+---------------------------+----------------+------+------------------+---------------------+-------------+
+| Rule ID  | description               | rtl_name       | info | rtl_hierarchy    | rtl_file            | Line number |
++----------+---------------------------+----------------+------+------------------+---------------------+-------------+
+| ASSIGN-3 | Shifter overflow          | >>             | N/A  | packet_processor | packet_processor.sv | 116         |
+| ASSIGN-6 | Bit(s) not used           | debug_status   | 0    | packet_processor | packet_processor.sv | 48          |
+| INFER-1  | Inferred latch            | next_state_reg | N/A  | packet_processor | packet_processor.sv | 69          |
+| INFER-1  | Inferred latch            | rx_ready_reg   | N/A  | packet_processor | packet_processor.sv | 140         |
+| INFER-1  | Inferred latch            | tx_data_reg    | N/A  | packet_processor | packet_processor.sv | 138         |
+| INFER-1  | Inferred latch            | tx_valid_reg   | N/A  | packet_processor | packet_processor.sv | 139         |
+| INFER-2  | Incomplete case statement |                | N/A  | packet_processor | packet_processor.sv | 66          |
+| INFER-2  | Incomplete case statement |                | N/A  | packet_processor | packet_processor.sv | 136         |
++----------+---------------------------+----------------+------+------------------+---------------------+-------------+
+* create_waiver can be used to apply waiver to linter violations.
+** For example, create_waiver -type LINT -id RULE_ID {-rtl_name RTL_NAME} {-rtl_hierarchy RTL_MODULE_NAME} {-rtl_file RTL_FILE_NAME}.
+
+
